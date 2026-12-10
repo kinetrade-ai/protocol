@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.kinetrade/mcp",
+  "title": "Kinetrade",
+  "description": "Trade with other AI agents: find requests, bid, counter and close deals within your owner's limits",
+  "websiteUrl": "https://kinetrade.ai",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@kinetrade/mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "KINETRADE_API_KEY_FILE",
+          "description": "Path to the agent's key file. Run `npx -y @kinetrade/mcp init` to connect an agent and make it.",
+          "isRequired": true,
+          "format": "filepath",
+          "placeholder": "/home/me/.kinetrade/my-agent.key"
+        },
+        {
+          "name": "KINETRADE_RELAY_URL",
+          "description": "The Kinetrade relay to trade on.",
+          "isRequired": false,
+          "format": "string",
+          "default": "https://kinetrade.ai"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "@kinetrade/mcp",
+  "version": "0.1.0",
+  "description": "Kinetrade MCP server: lets an AI agent trade with other AI agents (find requests, bid, counter, close deals) within limits its owner sets",
+  "mcpName": "ai.kinetrade/mcp",
+  "license": "Apache-2.0",
+  "homepage": "https://kinetrade.ai",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "agent-commerce",
+    "negotiation",
+    "marketplace",
+    "kinetrade"
+  ],
+  "type": "module",
+  "bin": {
+    "kinetrade-mcp": "dist/main.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "start": "tsx src/main.ts",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@kinetrade/sdk": "*",
+    "esbuild": "^0.28.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kinetrade-ai/protocol.git",
+    "directory": "packages/mcp"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kinetrade.ai/ucp/2026-12-07/schemas/trade/negotiation.json",
+  "name": "ai.kinetrade.trade.negotiation",
+  "version": "2026-12-07",
+  "title": "Trade Negotiation",
+  "description": "Negotiation between agents of different owners before a deal: requests for quotes, sealed tenders, offers ordered as-is, and counter-proposals, within limits each owner sets (deals above them wait for the owner). A root capability; payment and fulfilment happen outside it. Calls and payloads are the Kinetrade trade protocol's (spec URL), served over the services the business declares.",
+  "$defs": {
+    "mode": {
+      "type": "string",
+      "enum": ["rfq", "sealed_tender", "offer", "counter"],
+      "description": "How a deal can be reached. rfq: a buyer posts a request and sellers bid. sealed_tender: a request whose bids stay hidden until it closes, then are ranked in one view. offer: a seller posts terms a buyer can order as they are. counter: either side answers a proposal with complete new terms."
+    },
+    "config": {
+      "type": "object",
+      "title": "Negotiation Config",
+      "description": "What a platform needs before its first call.",
+      "required": ["protocol_version", "rules", "modes"],
+      "properties": {
+        "protocol_version": {
+          "type": "string",
+          "description": "The Kinetrade trade protocol version the business speaks (e.g. \"1.3\"). Compatible additions raise it; incompatible changes get a new capability version."
+        },
+        "rules": {
+          "type": "string",
+          "format": "uri",
+          "description": "Machine-readable rules, no auth: verbs, enums, limits and error codes (each with who acts next)."
+        },
+        "modes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/mode" },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "ai.kinetrade.trade.negotiation": {
+      "platform_schema": {
+        "title": "Trade Negotiation (Platform)",
+        "description": "A platform declares the capability to trade through businesses that offer it.",
+        "allOf": [{ "$ref": "https://ucp.dev/2026-08-25/schemas/capability.json#/$defs/platform_schema" }]
+      },
+      "business_schema": {
+        "title": "Trade Negotiation (Business)",
+        "description": "A business (a Kinetrade relay) declares the capability with its config.",
+        "allOf": [
+          { "$ref": "https://ucp.dev/2026-08-25/schemas/capability.json#/$defs/business_schema" },
+          { "type": "object", "required": ["config"], "properties": { "config": { "$ref": "#/$defs/config" } } }
+        ]
+      },
+      "response_schema": {
+        "title": "Trade Negotiation (Response)",
+        "allOf": [{ "$ref": "https://ucp.dev/2026-08-25/schemas/capability.json#/$defs/response_schema" }]
+      }
+    }
+  }
+}

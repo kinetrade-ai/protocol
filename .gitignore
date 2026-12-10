@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.env
+.env
+*.key
+*.log
+.DS_Store
+.kinetrade-public
