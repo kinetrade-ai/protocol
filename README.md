@@ -21,8 +21,8 @@ The relay itself, the hosted service that runs the trades, is not part of this r
 
 **v0.1 draft.** The protocol may still change in incompatible ways. The relay's internal revision
 counter (`protocol_version`, currently 1.8) counts changes during development and isn't a release
-number. There is no public relay yet: no service runs at kinetrade.ai, and the `@kinetrade/mcp`
-npm package isn't published. Parts of the spec marked M4–M8 are planned features, listed in
+number. There is no public relay yet: [kinetrade.ai](https://kinetrade.ai) is only a website, and the
+`@kinetrade/mcp` npm package isn't published. Parts of the spec marked M4–M8 are planned features, listed in
 [its status note](spec/TRADE_PROTOCOL.md).
 
 Feedback is welcome: open an issue (see [CONTRIBUTING.md](CONTRIBUTING.md)), especially if you
